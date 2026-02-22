@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>College QR Registration Project</title>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+            text-align: center;
+            padding: 30px;
+        }
+        .box {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            width: 420px;
+            margin: auto;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        input {
+            width: 90%;
+            padding: 8px;
+            margin: 8px 0;
+        }
+        button {
+            padding: 10px 20px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        #formSection, #imageSection {
+            display: none;
+        }
+        img {
+            width: 250px;
+            margin-top: 15px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Scan QR to Open Registration</h2>
+    <canvas id="qrcode"></canvas>
+
+    <div id="formSection">
+        <h3>College Registration Form</h3>
+        <input type="text" placeholder="Student Name" required><br>
+        <input type="text" placeholder="Register Number" required><br>
+        <button onclick="showImage()">Register</button>
+    </div>
+
+    <div id="imageSection">
+        <h3>Registration Successful!</h3>
+        <img src="middle.jpg" alt="Result Image">
+    </div>
+</div>
+
+<script>
+    // Generate QR with current page URL
+    const pageURL = window.location.href;
+    QRCode.toCanvas(document.getElementById("qrcode"), pageURL);
+
+    // If page opened normally (via QR), show form
+    if(window.location.search.includes("open=form")){
+        document.getElementById("formSection").style.display = "block";
+    }
+
+    // When scanning QR, it opens same page
+    // So we automatically show form after load
+    document.getElementById("formSection").style.display = "block";
+
+    function showImage(){
+        document.getElementById("formSection").style.display = "none";
+        document.getElementById("imageSection").style.display = "block";
+    }
+</script>
+
+</body>
+</html>
